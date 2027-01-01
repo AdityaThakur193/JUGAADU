@@ -2,6 +2,7 @@
 test-results/
 workdir/
 *.mp4
+!docs/media/demo.mp4
 *.mov
 # only useful on one PC
 .claude/

@@ -2,6 +2,8 @@
 
 **Any reel's cuts, your own clips.**
 
+![Jugaadu in 15 seconds: paste a reel, pick your clips, strike the match, and get a timeline to edit](docs/media/demo.webp)
+
 Give Jugaadu a reel and a folder of your own videos. It finds the reel's cuts, beat and style, puts
 your clips in the same places, and gives you a timeline you can edit in DaVinci Resolve. It runs on
 your own Windows PC, through a web page or the command line.
@@ -22,6 +24,11 @@ The command-line tool inside is called `vrec` (video recreator), its first name.
 5. **Makes the files**: a Resolve timeline with beat markers, captions, and a preview video.
 
 Your clips are only read, never changed, and never uploaded.
+
+| | |
+|---|---|
+| ![Strike a match, watch it cut: the burning match is the progress bar](docs/media/posters/02-strike-a-match.png) | ![It skips the blurry bits: blurry, shaky and dark moments are avoided](docs/media/posters/03-it-skips-the-blurry-bits.png) |
+| ![Every clip gets a turn: all usable clips go in before any repeats](docs/media/posters/04-every-clip-gets-a-turn.png) | ![Then it's yours to edit: the result is a DaVinci Resolve timeline](docs/media/posters/06-yours-to-edit.png) |
 
 ## Set it up (Windows 11)
 
@@ -119,12 +126,12 @@ third row shows.
 | `video-recreator/src/vrec/api` | Local server and the web page (`web/`) |
 | `video-recreator/tests` | Automatic tests |
 | `video-recreator/skill` | Instructions that let an AI assistant run the tool |
+| `docs/media` | Demo video and posters |
 | `video-recreator-build-prompt.md` | The original plan |
 
 Downloads and finished edits are kept in `video-recreator/workdir`. That folder is not in git.
 
-All pictures on the web page are drawn demo scenes. The page's fonts, Rozha One and Hind, are
-bundled and come from Google Fonts under the SIL Open Font License.
+All pictures on the web page, in the demo video and on the posters are drawn demo scenes.
 
 ## Ideas that were not built
 
@@ -142,3 +149,11 @@ An image-understanding AI model could help with 3 to 5. That was discussed and n
 
 For studying an edit's structure and rebuilding it with your own footage. Don't re-upload other
 people's videos or audio. Reusing original audio can get a video muted or claimed.
+
+## Licence
+
+The code is under the [MIT License](LICENSE). The bundled fonts, Rozha One and Hind, are by Indian Type
+Foundry under the SIL Open Font License; their licence texts are in `video-recreator/src/vrec/api/web/fonts`.
+
+Jugaadu is not connected to Blackmagic Design, Instagram or YouTube. DaVinci Resolve is a trademark of
+Blackmagic Design.

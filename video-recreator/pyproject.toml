@@ -3,6 +3,7 @@ name = "vrec"
 version = "0.1.0"
 description = "Turn any reference video into an editable, beat-synced timeline for DaVinci Resolve."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.11"
 dependencies = [
     "typer>=0.12",
