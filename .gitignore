@@ -1,0 +1,9 @@
+# personal footage and finished edits never go to GitHub
+test-results/
+workdir/
+*.mp4
+*.mov
+# only useful on one PC
+.claude/
+design-samples/
+.pt/

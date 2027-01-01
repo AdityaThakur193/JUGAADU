@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jugaadu</title>
+<meta name="description" content="Copies a reel's timing onto your own videos and gives you a DaVinci Resolve timeline.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23c9261b'/%3E%3Cpath d='M14 14h4v16h-4z' fill='%23f0d5a0'/%3E%3Cellipse cx='16' cy='10' rx='5' ry='7' fill='%23ffb13d'/%3E%3C/svg%3E">
+<script>
+  // Before the first paint, so the page never flashes the wrong theme.
+  try { document.documentElement.dataset.theme = localStorage.getItem("jugaadu-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day"); } catch (_) { /* private mode */ }
+</script>
+<link rel="stylesheet" href="web/tokens.css"><link rel="stylesheet" href="web/app.css">
+</head>
+<body data-state="idle">
+<button class="quiet" id="theme"></button>
+<main><b class="nm">Jugaadu</b>
+  <section class="top">
+    <div class="boxy"><svg class="label" viewBox="0 0 390 560" role="img" aria-label="Jugaadu matchbox label: open scissors cutting a strip of film in front of a sunburst">
+    <rect class="r" width="390" height="560"/><rect class="p" x="12" y="12" width="366" height="536"/><rect class="k" x="18" y="18" width="354" height="524"/><rect class="p" x="22" y="22" width="346" height="516"/>
+    <g id="dots"></g>
+    <rect class="g" x="42" y="128" width="306" height="296"/><svg x="42" y="128" width="306" height="296" viewBox="0 0 306 296"><g id="rays" class="y"></g><circle class="r" cx="153" cy="160" r="88"/></svg>
+    <!-- film strip -->
+    <g transform="rotate(-9 195 300)"><rect class="k" x="24" y="268" width="346" height="66"/><g id="holes" class="p"></g></g>
+    <!-- scissors -->
+    <g transform="translate(195 268)"><g transform="rotate(24)"><path class="p" stroke="var(--ink)" stroke-width="4" d="M-9 12 L-3 -128 Q7 -112 11 12Z"/><path fill="none" stroke="var(--ink)" stroke-width="27" d="M1 14 L-5 60"/><path fill="none" stroke="var(--pale)" stroke-width="17" d="M1 14 L-5 62"/><ellipse cx="-14" cy="92" rx="25" ry="33" fill="none" stroke="var(--ink)" stroke-width="25"/><ellipse cx="-14" cy="92" rx="25" ry="33" fill="none" stroke="var(--pale)" stroke-width="15"/></g>
+      <g transform="rotate(-24)"><path class="p" stroke="var(--ink)" stroke-width="4" d="M9 12 L3 -128 Q-7 -112 -11 12Z"/><path fill="none" stroke="var(--ink)" stroke-width="27" d="M-1 14 L5 60"/><path fill="none" stroke="var(--pale)" stroke-width="17" d="M-1 14 L5 62"/><ellipse cx="14" cy="92" rx="25" ry="33" fill="none" stroke="var(--ink)" stroke-width="25"/><ellipse cx="14" cy="92" rx="25" ry="33" fill="none" stroke="var(--pale)" stroke-width="15"/></g>
+      <circle class="r" r="9" cy="10" stroke="var(--ink)" stroke-width="4"/></g>
+    <text class="r" x="195" y="103" font-size="62" textLength="300" lengthAdjust="spacingAndGlyphs">Jugaadu</text>
+    <text class="k" x="195" y="470" font-size="31" id="contents"></text><text class="r" x="195" y="506" font-size="23">made from your own clips</text>
+  </svg></div>
+    <div class="right">
+      <div class="say"><h1>Any reel’s cuts, your own clips.</h1><p>Jugaadu copies a reel’s timing onto your videos and gives you a DaVinci Resolve timeline.</p></div>
+      <div class="reels" tabindex="0" role="group" aria-label="The edit, shot by shot. Top strip: the reel. Bottom strip: your clips. Use the arrow keys to look at each shot."><div class="pair"><div class="film ref"></div><div class="film mine"></div><div class="dark"></div>
+        <div class="match" aria-hidden="true"><i></i><svg viewBox="0 0 68 88"><path d="M34 60 L66 4" stroke="var(--wood2)" stroke-width="8"/><path d="M33 59 L64 4" stroke="var(--wood)" stroke-width="5"/><g class="fl"><path d="M34 8C38 26 53 33 52 50 51 62 43 69 34 69S17 62 16 50C15 36 30 28 34 8Z" fill="var(--flame)"/><path d="M34 32C36 42 44 46 43 55 42 62 38 66 34 66S26 62 25 55C24 47 32 42 34 32Z" fill="#ffe08a"/></g><circle cx="34" cy="62" r="6" fill="var(--strike)"/></svg></div></div></div>
+    </div>
+  </section>
+  <section class="do">
+    <form class="form" novalidate>
+      <div class="fld"><label for="link">Reel link</label><input id="link" placeholder="https://" autocomplete="off" spellcheck="false" aria-describedby="msg"><button type="button" class="quiet" id="file">or choose a video file</button></div>
+      <div class="fld"><label for="clips">Your clips folder</label><input id="clips" placeholder="Empty: cut the reel itself" autocomplete="off" spellcheck="false" aria-describedby="msg"><button type="button" class="quiet" id="folder">Choose a folder</button></div>
+      <button class="strike" id="go"><span>Cut my clips</span></button>
+      <div class="under"><p class="warn" id="msg" role="alert"></p>
+        <details><summary>Options</summary><div class="opts">
+          <label><input type="checkbox" id="captions" checked>Captions</label>
+          <label><input type="checkbox" id="preview" checked>Preview video</label>
+          <label><input type="checkbox" id="bars">Keep the reel’s black bars</label>
+          <label><input type="checkbox" id="open-resolve" checked>Open Resolve when ready</label>
+          <label>Caption language <select id="language"><option value="">Find it for me</option><option value="hi">Hindi</option><option value="en">English</option></select></label>
+          <label>Use my login from <select id="cookies"><option value="">No browser</option><option value="edge">Edge</option><option value="chrome">Chrome</option><option value="firefox">Firefox</option></select></label>
+          <label>Only this part <input id="section" class="short" placeholder="00:30-01:10" autocomplete="off" spellcheck="false"></label>
+        </div></details><span class="demo" id="demo">The film shown is a demo edit.</span></div>
+    </form>
+    <div class="row" data-for="running"><p class="big"><span id="stage" aria-live="polite"></span><small id="count"></small></p></div>
+    <div class="row" data-for="done">
+      <button class="btn" id="launch">Open DaVinci Resolve</button><button class="btn plain" id="watch">Watch the preview</button><button class="quiet" id="new">Make another edit</button>
+      <p class="big">Ready.<small id="ready"></small></p>
+      <p class="how" id="how" aria-live="polite"></p>
+      <details class="more"><summary>Files and details</summary>
+        <div class="links"><button class="quiet" id="open-folder">Open the folder</button><a class="quiet" id="dl-xml" download>Download timeline.xml</a><button class="quiet" id="copy-xml">Copy the timeline’s path</button></div>
+        <p>If the script isn’t in Resolve’s menu, restart Resolve once. Or choose File › Import › Timeline and pick timeline.xml. Keep “Automatically import source clips” ticked.</p>
+        <div id="hints-box" hidden><b>About the reel (estimates)</b><pre id="hints"></pre></div><b>Checks</b><pre id="checks"></pre></details>
+    </div>
+    <div class="row" data-for="error" role="alert"><p class="big">That match didn’t light.<small id="why"></small></p>
+      <label id="login" hidden>Browser you are logged in with <select id="login-from"><option value="edge">Edge</option><option value="chrome">Chrome</option><option value="firefox">Firefox</option></select></label>
+      <button class="btn" id="again">Try again</button><button class="quiet" id="back">Change the link or clips</button>
+      <details class="more" id="tech"><summary>Technical details</summary><pre id="tech-text"></pre></details></div>
+    <div id="warnings"></div>
+  </section>
+  <section class="past"><h2>Earlier edits</h2><p id="none">Nothing yet. Your edits will be kept here, on this PC.</p><ul id="jobs"></ul><button class="quiet" id="all" hidden>Show all</button></section>
+</main>
+<div class="loupe" aria-hidden="true"></div><p class="sr" aria-live="polite" id="look"></p>
+<dialog id="player" aria-label="Preview"><video controls preload="none"></video><button class="quiet" id="close">Close the preview</button></dialog>
+<script src="web/demo.js"></script><script src="web/app.js"></script>
+</body></html>
